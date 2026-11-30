@@ -33,13 +33,14 @@ def token():
     return json.load(urllib.request.urlopen(url, data))["access_token"]
 
 
-def call(method, path, body=None, tk=None):
+def call(method, path, body=None, tk=None, headers=None):
     url = path if path.startswith("http") else "https://graph.microsoft.com/v1.0" + path.replace(" ", "%20")
     url = urllib.parse.quote(url, safe=":/?&=$,()'\"%@+")
     req = urllib.request.Request(
         url, method=method,
         data=json.dumps(body).encode() if body is not None else None,
-        headers={"Authorization": "Bearer " + (tk or token()), "Content-Type": "application/json"},
+        headers={"Authorization": "Bearer " + (tk or token()), "Content-Type": "application/json",
+                 **(headers or {})},
     )
     r = urllib.request.urlopen(req)
     b = r.read()

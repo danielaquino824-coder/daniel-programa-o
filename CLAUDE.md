@@ -65,3 +65,18 @@ Tirado dos e-mails que o Daniel envia pelo Outlook:
   Fortaleza – CE: Av. Santos Dumont – 1687, 7º andar – Aldeota / 60150-160 – +55 85 3264-1659
   São Paulo – SP: Av. Pres. Juscelino Kubitschek – 1327, 4º andar – Itaim Bibi / 04543-011 – +55 11 92062-1244
   @raa.advogados | raa.adv.br
+
+## Rotina de cobrança de retorno (SLA de 24 horas úteis)
+
+- Script: `ferramentas/cobranca_sla.py` (detalhes no topo do arquivo). Time: Daniel, Paulo,
+  Mariana, Anne, Eduardo, Amanda Oliveira, Dafiny e Raissa. Atenção: `amanda@raa.adv.br`
+  é a Amanda Arraes (diretora), não a Amanda Oliveira.
+- Varre todas as pastas da caixa do Daniel (ele está em cópia em tudo), últimas 72 horas
+  úteis; sábado e domingo não contam.
+- Passos: `--coletar arquivo.json` → revisão do conteúdo de cada item (`pendente`
+  true/false + `motivo`; `pessoas` quando o pedido é só para alguém do "Para") →
+  `--enviar arquivo.json`. Na dúvida, `pendente: false`.
+- Não é pendência: PSC/ciente/acusamos ciência, agradecimento, informativo, pedido
+  dirigido a cliente, controladoria ou terceiro fora do time, pedido com prazo próprio
+  ainda não vencido.
+- Cada colega recebe um aviso só para ele(a); o Daniel recebe só o resumo.
