@@ -79,4 +79,5 @@ Tirado dos e-mails que o Daniel envia pelo Outlook:
 - Não é pendência: PSC/ciente/acusamos ciência, agradecimento, informativo, pedido
   dirigido a cliente, controladoria ou terceiro fora do time, pedido com prazo próprio
   ainda não vencido.
-- Cada colega recebe um aviso só para ele(a); o Daniel recebe só o resumo.
+- Cada colega recebe um aviso só para ele(a). Daniel e Paulo não recebem aviso: aparecem
+  só no resumo enviado ao Daniel.

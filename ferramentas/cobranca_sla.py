@@ -17,8 +17,9 @@ O fluxo tem três passos:
 
     3. python3 cobranca_sla.py --enviar candidatos.json [--teste]
        Cada colega recebe UM aviso, só para ela, com os e-mails pendentes dela.
-       O Daniel não recebe aviso: recebe um resumo com tudo (avisos enviados,
-       pendências dele, itens descartados na revisão e o motivo).
+       O Daniel e o Paulo não recebem aviso: o Daniel recebe um resumo com tudo
+       (avisos enviados, pendências do Paulo e dele, itens descartados na revisão
+       e o motivo).
        Com --teste, nada vai ao time: o Daniel recebe um exemplo de aviso e o resumo.
 
 Sem argumentos, só mostra os candidatos na tela (simulação).
@@ -47,6 +48,8 @@ TIME = {
     "raissa.leite@raa.adv.br": "Raissa Leite",
 }
 DANIEL = "daniel.aquino@raa.adv.br"
+# Não recebem aviso; aparecem só no resumo enviado ao Daniel
+SO_RESUMO = ("daniel.aquino@raa.adv.br", "paulo@raa.adv.br")
 JANELA_H = 72  # quanto olhar para trás, em horas úteis
 SLA_H = 24     # prazo de retorno, em horas úteis
 ASSUNTO_AVISO = "Lembrete: e-mails sem retorno há mais de 24 horas"
@@ -247,7 +250,7 @@ def paragrafos_aviso(itens):
 
 
 def paragrafos_resumo(por_pessoa, descartados, nao_revisados, teste):
-    avisados = sorted((e for e in por_pessoa if e != DANIEL), key=lambda e: TIME[e])
+    avisados = sorted((e for e in por_pessoa if e not in SO_RESUMO), key=lambda e: TIME[e])
     partes = ["Resumo da rotina de cobrança de retorno: e-mails das últimas 72 horas úteis "
               "sem resposta há mais de 24 horas úteis (sábado e domingo não contam)."]
     if avisados:
@@ -259,6 +262,11 @@ def paragrafos_resumo(por_pessoa, descartados, nao_revisados, teste):
     for e in avisados:
         partes += [f"<b>{html.escape(TIME[e])}</b> – {len(por_pessoa[e])} pendente(s):",
                    [_item(i, True) for i in por_pessoa[e]]]
+    for e in SO_RESUMO:
+        if e != DANIEL and e in por_pessoa:
+            partes += [f"<b>{html.escape(TIME[e])}</b> (sem aviso, só neste resumo) – "
+                       f"{len(por_pessoa[e])} pendente(s):",
+                       [_item(i, True) for i in por_pessoa[e]]]
     if DANIEL in por_pessoa:
         partes += [f"<b>Minhas pendências</b> – {len(por_pessoa[DANIEL])}:",
                    [_item(i, True) for i in por_pessoa[DANIEL]]]
@@ -284,7 +292,7 @@ def enviar_avisos(dados, teste=False):
             nao_revisados.append(i)
 
     eu = [(TIME[DANIEL], DANIEL)]
-    colegas = sorted((e for e in por_pessoa if e != DANIEL), key=lambda e: TIME[e])
+    colegas = sorted((e for e in por_pessoa if e not in SO_RESUMO), key=lambda e: TIME[e])
     if teste:
         # exemplo de aviso (pendências do primeiro colega), mas só para o Daniel
         if colegas:
