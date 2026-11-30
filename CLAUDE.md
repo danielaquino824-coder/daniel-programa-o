@@ -4,6 +4,20 @@
 
 - Não usar o travessão "—". Usar sempre o meia-risca: –
 
+## Skill de escrita (peticionamento-raa)
+
+- Quando o Daniel pedir a **"skill de escrita"** – e sempre que for redigir ou revisar peça,
+  notificação, resposta formal ou e-mail técnico –, usar a skill **peticionamento-raa**.
+- Ela fica no SharePoint: site SERVERFILES, biblioteca Documentos Compartilhados, pasta
+  `DIREITO PRIVADO/2 - PASTAS INDIVIDUAIS/2 - CIVEL ESTRATEGICO/06. SKILLS` (no computador
+  do Daniel: `C:\Users\Daniel\RAA\SERVFILES - DIREITO PRIVADO\2 - PASTAS INDIVIDUAIS\
+  2 - CIVEL ESTRATEGICO\06. SKILLS`).
+- Instalar na sessão com `python3 ferramentas/skill_escrita.py` (baixa pelo Graph para
+  `~/.claude/skills/peticionamento-raa` e os revisores para `~/.claude/agents`). Ler o
+  `LEIA-ME.md`, o `SKILL.md` e as `references/` antes de escrever, e seguir o fluxo de
+  revisão por agentes que a skill descreve.
+- Sempre baixar de novo a cada sessão: a versão do SharePoint é a que vale.
+
 ## E-mail e Microsoft 365: sempre pelo Microsoft Graph
 
 - **Desde 30/11/2026, o Daniel não usa mais o conector da Microsoft.** Em qualquer chat,
