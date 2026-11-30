@@ -198,5 +198,38 @@ def rascunho_encaminhar(message_id, para, paragrafos, mencoes=None, cc=None):
     return rid
 
 
+def rascunho_responder(message_id, para, paragrafos, mencoes=None, cc=None):
+    """Cria (sem enviar) a resposta a uma mensagem, na mesma cadeia, no padrão do Daniel.
+
+    Destinatários são SÓ os informados em `para`/`cc` (substituem os da mensagem original).
+    Mantém o histórico; assunto "RES: <assunto sem prefixos>". Retorna o id do rascunho.
+    """
+    def rec(lista):
+        return [{"emailAddress": {"name": n, "address": e}} for n, e in (lista or [])]
+    para = list(para) + [m for m in (mencoes or []) if m[1] not in {e for _, e in para}]
+    tk = token()
+    beta = "https://graph.microsoft.com/beta"
+    msg = {"toRecipients": rec(para), "ccRecipients": rec(cc)}
+    if mencoes:
+        msg["mentions"] = [{"mentioned": {"name": n, "address": e}} for n, e in mencoes]
+    _, rasc = call("POST", f"{beta}/me/messages/{message_id}/createReply", {"message": msg}, tk)
+    rid = rasc["id"]
+    original = rasc["body"]["content"]
+    novo = corpo_html(paragrafos, mencoes)
+    trecho = novo[novo.index('<div class="WordSection1">') + len('<div class="WordSection1">'):novo.rindex("</div></body>")]
+    trecho += '<p class="MsoNormal" style="margin:0cm">&nbsp;</p>'
+    i = original.find(">", original.find("<body")) + 1
+    corpo = original[:i] + ESTILO + trecho + original[i:]
+    _, orig = call("GET", f"{beta}/me/messages/{message_id}?$select=subject,sentDateTime", None, tk)
+    corpo = _cabecalho_pt(corpo, orig["sentDateTime"])
+    base = re.sub(r"^\s*((RES|RE|Re|ENC|FW|Fwd|TR)\s*:\s*)+", "", orig["subject"])
+    assunto = "RES: " + base  # padrão do Outlook em português (não "RE:")
+    call("PATCH", f"{beta}/me/messages/{rid}",
+         {"subject": assunto, "toRecipients": rec(para), "ccRecipients": rec(cc),
+          "body": {"contentType": "HTML", "content": corpo}}, tk)
+    call("POST", f"{beta}/me/messages/{rid}/attachments", _anexo_assinatura(), tk)
+    return rid
+
+
 def enviar_rascunho(rid):
     return call("POST", f"https://graph.microsoft.com/beta/me/messages/{rid}/send")
