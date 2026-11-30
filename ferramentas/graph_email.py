@@ -198,5 +198,51 @@ def rascunho_encaminhar(message_id, para, paragrafos, mencoes=None, cc=None):
     return rid
 
 
+def anexo_arquivo(caminho, nome=None, tipo="application/pdf"):
+    """Monta um anexo comum (não inline) a partir de um arquivo local."""
+    return {
+        "@odata.type": "#microsoft.graph.fileAttachment",
+        "name": nome or os.path.basename(caminho), "contentType": tipo,
+        "contentBytes": base64.b64encode(open(caminho, "rb").read()).decode(),
+    }
+
+
+def rascunho_responder(message_id, para, paragrafos, mencoes=None, cc=None, anexos=None):
+    """Cria (sem enviar) uma resposta na mesma cadeia, no padrão do Daniel.
+
+    Os destinatários são exatamente `para`/`cc` (+ mencionados), não os da mensagem original.
+    Mantém o histórico abaixo (cabeçalho em português), assunto `RES: ...` e anexa
+    `anexos` (lista de dicts de anexo_arquivo). Retorna o id do rascunho.
+    """
+    def rec(lista):
+        return [{"emailAddress": {"name": n, "address": e}} for n, e in (lista or [])]
+    para = list(para) + [m for m in (mencoes or []) if m[1] not in {e for _, e in para}]
+    tk = token()
+    beta = "https://graph.microsoft.com/beta"
+    msg = {"toRecipients": rec(para), "ccRecipients": rec(cc)}
+    if mencoes:
+        msg["mentions"] = [{"mentioned": {"name": n, "address": e}} for n, e in mencoes]
+    _, rasc = call("POST", f"{beta}/me/messages/{message_id}/createReply", {"message": msg}, tk)
+    rid = rasc["id"]
+    original = rasc["body"]["content"]
+    novo = corpo_html(paragrafos, mencoes)
+    trecho = novo[novo.index('<div class="WordSection1">') + len('<div class="WordSection1">'):novo.rindex("</div></body>")]
+    trecho += '<p class="MsoNormal" style="margin:0cm">&nbsp;</p>'
+    i = original.find(">", original.find("<body")) + 1
+    corpo = original[:i] + ESTILO + trecho + original[i:]
+    _, orig = call("GET", f"{beta}/me/messages/{message_id}?$select=subject,sentDateTime", None, tk)
+    corpo = _cabecalho_pt(corpo, orig["sentDateTime"])
+    # padrão do Outlook em português: "RES:" sem repetir o prefixo
+    assunto = "RES: " + re.sub(r"(?i)^\s*(RES|RE)\s*:\s*", "", orig["subject"], count=1)
+    # recoloca os destinatários: o PATCH do corpo não pode perder o "para" escolhido
+    call("PATCH", f"{beta}/me/messages/{rid}",
+         {"subject": assunto, "body": {"contentType": "HTML", "content": corpo},
+          "toRecipients": rec(para), "ccRecipients": rec(cc)}, tk)
+    call("POST", f"{beta}/me/messages/{rid}/attachments", _anexo_assinatura(), tk)
+    for a in anexos or []:
+        call("POST", f"{beta}/me/messages/{rid}/attachments", a, tk)
+    return rid
+
+
 def enviar_rascunho(rid):
     return call("POST", f"https://graph.microsoft.com/beta/me/messages/{rid}/send")
