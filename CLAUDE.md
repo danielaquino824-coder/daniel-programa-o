@@ -6,9 +6,11 @@
 
 ## E-mail e Microsoft 365: sempre pelo Microsoft Graph
 
-- **Tudo do Microsoft 365** (e-mail, calendário, OneDrive, SharePoint, To Do, contatos)
-  é feito pelo **Microsoft Graph API**, direto da sessão.
-- **Não usar o Cofre (Cofre_RAA)** nem **conectores** (Outlook/Microsoft 365) para isso.
+- **Desde 30/11/2026, o Daniel não usa mais o conector da Microsoft.** Em qualquer chat,
+  toda tarefa de e-mail e do Microsoft 365 (Outlook, calendário, OneDrive, SharePoint,
+  To Do, contatos) é feita pelo **Microsoft Graph API**, direto da sessão.
+- **Nunca usar o conector da Microsoft (Outlook/Microsoft 365) nem o Cofre (Cofre_RAA)**
+  para isso, mesmo que estejam disponíveis na sessão.
 - Credenciais já estão no ambiente de nuvem: `MS_GRAPH_CLIENT_ID`, `MS_GRAPH_TENANT_ID`,
   `MS_GRAPH_REFRESH_TOKEN`. Gerar o token com `grant_type=refresh_token` em
   `https://login.microsoftonline.com/<tenant>/oauth2/v2.0/token`. Nunca imprimir os valores.
