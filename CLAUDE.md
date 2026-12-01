@@ -65,3 +65,13 @@ Tirado dos e-mails que o Daniel envia pelo Outlook:
   Fortaleza – CE: Av. Santos Dumont – 1687, 7º andar – Aldeota / 60150-160 – +55 85 3264-1659
   São Paulo – SP: Av. Pres. Juscelino Kubitschek – 1327, 4º andar – Itaim Bibi / 04543-011 – +55 11 92062-1244
   @raa.advogados | raa.adv.br
+
+## Lysis (sistema jurídico)
+
+- Credenciais no ambiente: `LYSIS_URL`, `LYSIS_USER`, `LYSIS_PASS`. Nunca imprimir os valores.
+- Entrar sempre por `https://www.lysis.com.br/Paginas/Login.aspx` (com `www`; sem ele o login volta para a tela inicial).
+- `ferramentas/lysis_acompanhamento.js`: busca no A Fazer do Daniel os eventos de acompanhamento
+  não realizados e traz os últimos andamentos de cada processo (`--saida <json>` fora do repositório,
+  `--desde dd/mm/aaaa`, padrão 7 dias atrás).
+- `ferramentas/lysis_painel_dados.py <acomp.json> <pasta>`: gera os arquivos do painel de acompanhamentos.
+- A saída tem dados de clientes: nunca gravar dentro do repositório (ele é público).
