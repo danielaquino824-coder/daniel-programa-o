@@ -65,7 +65,8 @@ ASSUNTOS_IGNORADOS = ("controle de prazos fatais", "pendências de retorno de e-
 # Pastas da caixa do Daniel que não pedem retorno (nome da pasta, em qualquer nível)
 PASTAS_IGNORADAS = ("Publicações", "Controle de Fatais", "Praça da Luz")
 PASTAS_SISTEMA_IGNORADAS = ("deleteditems", "junkemail", "drafts", "outbox")
-CABECALHOS_AUTOMATICOS = ("list-unsubscribe", "list-id", "auto-submitted", "x-auto-response-suppress")
+# Atenção: "X-Auto-Response-Suppress" NÃO entra aqui; o Outlook o põe em e-mails normais.
+CABECALHOS_AUTOMATICOS = ("list-unsubscribe", "list-id", "auto-submitted")
 
 FORTALEZA = dt.timezone(dt.timedelta(hours=-3))
 CAMPOS = ("id,subject,from,toRecipients,ccRecipients,receivedDateTime,sentDateTime,"
