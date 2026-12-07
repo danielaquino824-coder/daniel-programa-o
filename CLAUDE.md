@@ -65,3 +65,17 @@ Tirado dos e-mails que o Daniel envia pelo Outlook:
   Fortaleza – CE: Av. Santos Dumont – 1687, 7º andar – Aldeota / 60150-160 – +55 85 3264-1659
   São Paulo – SP: Av. Pres. Juscelino Kubitschek – 1327, 4º andar – Itaim Bibi / 04543-011 – +55 11 92062-1244
   @raa.advogados | raa.adv.br
+
+## Skill de parecer (parecer-raa)
+
+- Sempre que o Daniel pedir um parecer, uma análise de viabilidade, uma opinião jurídica ou
+  a resposta a uma cadeia de e-mails com parecer em anexo, usar a skill **parecer-raa**.
+- Fica no SharePoint RAA, site SERVERFILES, biblioteca Documentos Compartilhados, pasta
+  `DIREITO PRIVADO/2 - PASTAS INDIVIDUAIS/2 - CIVEL ESTRATEGICO/06. SKILLS/parecer-raa/`.
+  Baixar pelo Graph a cada sessão, ler `LEIA-ME.md`, `SKILL.md` e `references/` e seguir,
+  inclusive a revisão pelos agentes de `agentes-revisores/` e a regra de fluidez do
+  `LEIA-ME.md` geral da pasta 06. SKILLS.
+- Padrão do Consultivo, **no máximo 10 laudas**. O e-mail de resposta fica **só como
+  rascunho, nunca enviado**; se o Daniel editar o rascunho, trocar só o anexo
+  (`scripts/rascunho_resposta.py trocar-anexo`).
+- Não gravar pareceres nem documentos de cliente no repositório (ele é público).
