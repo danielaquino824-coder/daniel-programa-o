@@ -231,5 +231,50 @@ def rascunho_responder(message_id, para, paragrafos, mencoes=None, cc=None):
     return rid
 
 
+def rascunho_novo(para, assunto, paragrafos, mencoes=None, cc=None):
+    """Cria (sem enviar) um e-mail novo no padrão do Daniel. Retorna o id do rascunho."""
+    def rec(lista):
+        return [{"emailAddress": {"name": n, "address": e}} for n, e in (lista or [])]
+    para = list(para) + [m for m in (mencoes or []) if m[1] not in {e for _, e in para}]
+    msg = {
+        "subject": assunto,
+        "body": {"contentType": "HTML", "content": corpo_html(paragrafos, mencoes)},
+        "toRecipients": rec(para), "ccRecipients": rec(cc),
+        "attachments": [_anexo_assinatura()],
+    }
+    if mencoes:
+        msg["mentions"] = [{"mentioned": {"name": n, "address": e}} for n, e in mencoes]
+    _, rasc = call("POST", "https://graph.microsoft.com/beta/me/messages", msg)
+    return rasc["id"]
+
+
+def ultima_da_cadeia(processo):
+    """Última mensagem (não rascunho) da cadeia de e-mail cujo assunto traz o número do
+    processo, ignorando os avisos automáticos do Lysis. Retorna o dict da mensagem ou None."""
+    tk = token()
+    q = urllib.parse.quote(f'"{processo}"')
+    _, r = call("GET", f"/me/messages?$search={q}&$top=50&$select=conversationId,subject", None, tk)
+    convs = [m["conversationId"] for m in r["value"]
+             if processo in m["subject"] and "lysis" not in m["subject"].lower()
+             and "Advogados Associados - " not in m["subject"]]
+    ultima = None
+    for cid in dict.fromkeys(convs):
+        url = "/me/messages?" + urllib.parse.urlencode({
+            "$filter": f"conversationId eq '{cid}'",
+            "$select": "id,subject,receivedDateTime,isDraft,from", "$top": "100"})
+        while url:
+            _, r = call("GET", url, None, tk)
+            for m in r["value"]:
+                if not m["isDraft"] and (ultima is None or m["receivedDateTime"] > ultima["receivedDateTime"]):
+                    ultima = m
+            url = r.get("@odata.nextLink")
+    return ultima
+
+
+def link_rascunho(rid):
+    _, r = call("GET", f"/me/messages/{rid}?$select=webLink,subject,toRecipients,ccRecipients")
+    return r
+
+
 def enviar_rascunho(rid):
     return call("POST", f"https://graph.microsoft.com/beta/me/messages/{rid}/send")

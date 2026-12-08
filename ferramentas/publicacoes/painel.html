@@ -1,0 +1,565 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  /* Painel de triagem: resumo no topo, depois o que exige ação (falhas, prazos, audiências, decisões), e por fim a lista completa */
+  .pb { --pb-gap: var(--cds-gap-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .pb-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-width: 72ch; }
+  .pb-eyebrow { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .04em; text-transform: uppercase; }
+  .pb-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2rem; line-height: 1.15; text-wrap: balance; }
+  .pb-lede { margin: 0; font-size: var(--cds-font-size-body); line-height: 1.55; }
+  .pb-lede b { font-variant-numeric: tabular-nums; }
+  .pb-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .pb-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .pb-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pb-tile-num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; min-height: 1.1em; }
+  .pb-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pb-tile.is-bad .pb-tile-num { color: var(--color-bad); }
+  .pb-tile.is-warn .pb-tile-num { color: var(--color-warn); }
+  .pb-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .pb-sec-head { display: flex; flex-direction: column; gap: var(--cds-gap-xs); max-width: 72ch; }
+  .pb-h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+  .pb-sub { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+  .pb-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--cds-gap-md); min-height: 4rem; }
+  .pb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-left-width: 4px; border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .pb-card.g-alta { border-left-color: var(--color-bad); }
+  .pb-card.g-media { border-left-color: var(--color-warn); }
+  .pb-card.g-baixa { border-left-color: var(--color-border-line); }
+  .pb-card-top { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pb-card-partes { margin: 0; font-weight: var(--cds-font-weight-medium); line-height: 1.35; overflow-wrap: anywhere; }
+  .pb-card-motivo { margin: 0; line-height: 1.5; }
+  .pb-quote { margin: 0; padding: var(--cds-pad-xs) 0 var(--cds-pad-xs) var(--cds-pad-md); border-left: 2px solid var(--color-border-line); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; font-style: italic; overflow-wrap: anywhere; }
+  .pb-card-foot { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); align-items: center; }
+  .pb-pill { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); border: 1px solid currentColor; white-space: nowrap; line-height: 1.5; }
+  .pb-pill.bad { color: var(--color-bad); }
+  .pb-pill.warn { color: var(--color-warn); }
+  .pb-pill.ok { color: var(--color-ok); }
+  .pb-pill.muted { color: var(--color-fg-muted); }
+  .pb-proc { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .pb-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .pb-tablewrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); }
+  .pb-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+  .pb-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .pb-table td { padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); vertical-align: top; line-height: 1.45; }
+  .pb-table tr:last-child td { border-bottom: 0; }
+  .pb-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pb-table td.wide { min-width: 260px; }
+  .pb-table tbody:empty::after { content: ""; display: block; min-height: 3rem; }
+  .pb-filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+  .pb-search { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background-color: var(--color-bg); color: var(--color-fg); min-width: 0; flex: 1 1 200px; }
+  .pb-search:focus-visible, .pb-check input:focus-visible { outline: 2px solid var(--color-fg-muted); outline-offset: 1px; }
+  .pb-check { display: inline-flex; gap: 6px; align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pb-count { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pb-table details summary { cursor: pointer; }
+  .pb-det { display: flex; flex-direction: column; gap: var(--cds-gap-xs); padding-top: var(--cds-pad-xs); }
+  .pb-det p { margin: 0; }
+  .pb-aud { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--cds-gap-md); min-height: 3rem; }
+  .pb-aud-item { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .pb-aud-when { font-family: var(--font-anthropic-serif); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .pb-empty { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pb-mail { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-sm); align-items: center; }
+  .pb-btn { font: inherit; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg); background-color: var(--color-bg); border: 1px solid var(--color-fg-muted); border-radius: var(--cds-radius); padding: 5px 10px; cursor: pointer; line-height: 1.3; text-align: left; }
+  .pb-btn:hover:not(:disabled) { border-color: var(--color-fg); }
+  .pb-btn:focus-visible { outline: 2px solid var(--color-fg-muted); outline-offset: 2px; }
+  .pb-btn:disabled { cursor: progress; opacity: .6; }
+  .pb-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pb-foot summary { cursor: pointer; }
+  .pb-foot ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; line-height: 1.5; }
+  @media (max-width: 520px) { .pb-title { font-size: 1.6rem; } .pb-cards { grid-template-columns: 1fr; } }
+</style>
+
+<div class="pb" lang="pt-BR">
+  <header class="pb-head" id="topo">
+    <p class="pb-eyebrow">Caixa de Entrada › Estratégico › Publicações · não lidas</p>
+    <h1 class="pb-title">Publicações</h1>
+    <p class="pb-lede" data-read lang="pt-BR">Leitura de <b data-draw="t-lido" data-source="publicacoes" data-field="lido_em" data-row="0" class="dash-skeleton"></b>: <b data-draw="t-total" data-source="resumo" data-field="total" data-row="0" class="dash-skeleton"></b> publicações não lidas, com <b data-draw="t-falhas" data-source="resumo" data-field="falhas" data-row="0" class="dash-skeleton"></b> sinais de possível falha do nosso time e <b data-draw="t-criticas" data-source="resumo" data-field="criticas" data-row="0" class="dash-skeleton"></b> itens críticos. Desde a leitura anterior chegaram <b data-draw="t-novas" data-source="resumo" data-field="novas" data-row="0" class="dash-skeleton"></b>. <span data-draw="t-prox"></span></p>
+  </header>
+
+  <section class="pb-tiles" id="numeros" aria-label="Números da leitura">
+    <div class="pb-tile is-bad" id="tile-falhas">
+      <span class="pb-tile-label">Possíveis falhas do time</span>
+      <span class="pb-tile-num dash-skeleton" data-draw="k-falhas" data-source="resumo" data-field="falhas" data-row="0"></span>
+      <span class="pb-tile-note"><span data-draw="k-falhas-altas" data-source="resumo" data-field="falhas_altas" data-row="0"></span> de gravidade alta</span>
+    </div>
+    <div class="pb-tile is-warn" id="tile-criticas">
+      <span class="pb-tile-label">Críticas</span>
+      <span class="pb-tile-num dash-skeleton" data-draw="k-criticas" data-source="resumo" data-field="criticas" data-row="0"></span>
+      <span class="pb-tile-note">sentenças, revelia, prazos curtos, bloqueios</span>
+    </div>
+    <div class="pb-tile is-bad" id="tile-vencidos">
+      <span class="pb-tile-label">Prazos estimados já vencidos</span>
+      <span class="pb-tile-num dash-skeleton" data-draw="k-vencidos" data-source="resumo" data-field="vencidos" data-row="0"></span>
+      <span class="pb-tile-note">conferir se foram cumpridos</span>
+    </div>
+    <div class="pb-tile is-warn" id="tile-semana">
+      <span class="pb-tile-label">Prazos nos próximos 7 dias</span>
+      <span class="pb-tile-num dash-skeleton" data-draw="k-semana" data-source="resumo" data-field="prazos_7d" data-row="0"></span>
+      <span class="pb-tile-note">contando a partir de hoje</span>
+    </div>
+    <div class="pb-tile" id="tile-aud">
+      <span class="pb-tile-label">Audiências designadas</span>
+      <span class="pb-tile-num dash-skeleton" data-draw="k-aud" data-source="resumo" data-field="audiencias" data-row="0"></span>
+      <span class="pb-tile-note">nas publicações lidas</span>
+    </div>
+    <div class="pb-tile" id="tile-total">
+      <span class="pb-tile-label">Não lidas analisadas</span>
+      <span class="pb-tile-num dash-skeleton" data-draw="k-total" data-source="resumo" data-field="total" data-row="0"></span>
+      <span class="pb-tile-note"><span data-draw="k-novas" data-source="resumo" data-field="novas" data-row="0"></span> novas desde a leitura anterior; <span data-draw="k-periodo"></span>; <span data-draw="k-rep" data-source="resumo" data-field="repetidas" data-row="0"></span> repetidas</span>
+    </div>
+  </section>
+
+  <section class="pb-sec" id="falhas">
+    <div class="pb-sec-head">
+      <h2 class="pb-h2">Possíveis falhas do nosso time</h2>
+      <p class="pb-sub">Publicações cujo teor sugere algo que ficou para trás do nosso lado: prazo decorrido sem manifestação, revelia, intimação reiterada, recurso não conhecido, custas, ausência em audiência, ou ciência não registrada com prazo correndo. É um sinal para conferir, não uma conclusão. Onde cabe formalizar, o botão pede ao Claude um rascunho de e-mail ao responsável, à controladoria ou aos dois; o rascunho fica na sua pasta Rascunhos do Outlook, sem envio.</p>
+    </div>
+    <div class="pb-cards dash-skeleton" data-draw="falhas" data-source="publicacoes pedidos"></div>
+  </section>
+
+  <section class="pb-sec" id="prazos">
+    <div class="pb-sec-head">
+      <h2 class="pb-h2">Prazos em curso</h2>
+      <p class="pb-sub">Ordenados pelo vencimento estimado (dias úteis, a partir da data da publicação). Confirme a contagem no sistema antes de usar como prazo fatal.</p>
+    </div>
+    <div class="pb-tablewrap">
+      <table class="pb-table" data-source="publicacoes" data-row-key="n" aria-label="Prazos em curso">
+        <thead><tr>
+          <th data-field="prazo_fim">Vence</th>
+          <th>Situação</th>
+          <th data-field="processo">Processo</th>
+          <th data-field="partes">Partes</th>
+          <th data-field="providencia">Providência</th>
+          <th data-field="prazo_dias">Dias</th>
+          <th data-field="responsavel">Responsável</th>
+          <th>E-mail</th>
+        </tr></thead>
+        <tbody data-draw="prazos"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pb-sec" id="audiencias">
+    <div class="pb-sec-head">
+      <h2 class="pb-h2">Audiências</h2>
+      <p class="pb-sub">Designações encontradas no teor das publicações.</p>
+    </div>
+    <div class="pb-aud dash-skeleton" data-draw="audiencias" data-source="publicacoes"></div>
+  </section>
+
+  <section class="pb-sec" id="decisoes">
+    <div class="pb-sec-head">
+      <h2 class="pb-h2">Decisões, sentenças e acórdãos</h2>
+      <p class="pb-sub">Atos decisórios com relevância crítica ou alta, com o resultado para o cliente.</p>
+    </div>
+    <div class="pb-tablewrap">
+      <table class="pb-table" data-source="publicacoes" data-row-key="n" aria-label="Decisões relevantes">
+        <thead><tr>
+          <th data-field="data">Data</th>
+          <th data-field="tipo_ato">Ato</th>
+          <th data-field="favoravel">Para o cliente</th>
+          <th data-field="partes">Partes</th>
+          <th data-field="resumo">Resumo</th>
+          <th data-field="responsavel">Responsável</th>
+        </tr></thead>
+        <tbody data-draw="decisoes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pb-sec" id="responsaveis">
+    <div class="pb-sec-head">
+      <h2 class="pb-h2">Por responsável</h2>
+      <p class="pb-sub">Quantas publicações não lidas estão com cada pessoa, e quantas pedem atenção.</p>
+    </div>
+    <div class="pb-tablewrap">
+      <table class="pb-table" data-source="por_responsavel" data-row-key="responsavel" aria-label="Publicações por responsável">
+        <thead><tr>
+          <th data-field="responsavel">Responsável</th>
+          <th data-field="total">Publicações</th>
+          <th data-field="criticas">Críticas</th>
+          <th data-field="falhas">Possíveis falhas</th>
+          <th data-field="vencidos">Prazos vencidos</th>
+          <th data-field="nao_realizadas">Ciência não registrada</th>
+        </tr></thead>
+        <tbody data-draw="resp"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pb-sec" id="todas">
+    <div class="pb-sec-head">
+      <h2 class="pb-h2">Todas as publicações</h2>
+      <p class="pb-sub">Clique no resumo para ver a providência, o trecho do teor e o link do e-mail.</p>
+    </div>
+    <div class="pb-filters">
+      <input type="search" class="pb-search" id="f-busca" placeholder="Buscar por parte, processo ou termo" aria-label="Buscar">
+      <select class="dash-select" id="f-resp" data-draw="f-resp" data-source="publicacoes" aria-label="Responsável"></select>
+      <select class="dash-select" id="f-rel" aria-label="Relevância">
+        <option value="">Todas as relevâncias</option>
+        <option value="crítica">Crítica</option>
+        <option value="alta">Alta</option>
+        <option value="média">Média</option>
+        <option value="baixa">Baixa</option>
+      </select>
+      <label class="pb-check" for="f-falha"><input type="checkbox" id="f-falha"> Só possíveis falhas</label>
+      <label class="pb-check" for="f-nova"><input type="checkbox" id="f-nova"> Só novas</label>
+      <label class="pb-check" for="f-mail"><input type="checkbox" id="f-mail"> Só com e-mail sugerido</label>
+      <span class="pb-count" data-draw="f-count"></span>
+    </div>
+    <div class="pb-tablewrap">
+      <table class="pb-table" data-source="publicacoes" data-row-key="n" aria-label="Todas as publicações">
+        <thead><tr>
+          <th data-field="data">Data</th>
+          <th data-field="relevancia">Relevância</th>
+          <th data-field="tribunal">Tribunal</th>
+          <th data-field="partes">Partes</th>
+          <th data-field="tipo_ato">Ato</th>
+          <th data-field="resumo">Resumo</th>
+          <th data-field="responsavel">Responsável</th>
+        </tr></thead>
+        <tbody data-draw="todas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="pb-foot" id="metodo">
+    <summary>Como esta leitura é feita</summary>
+    <ul>
+      <li>Fonte: e-mails não lidos da pasta Publicações (enviados pelo Lysis), lidos pelo Microsoft Graph. Os e-mails não são marcados como lidos.</li>
+      <li>"Nova" marca o que chegou depois da leitura anterior. O resumo e a providência de cada publicação foram escritos no dia em que ela foi lida pela primeira vez; a situação dos prazos (vencido, vence em X dias) é sempre calculada com a data de hoje.</li>
+      <li>Cada publicação é lida por inteiro e classificada por relevância, tipo de ato, prazo e resultado para o cliente. O resumo e a classificação são leitura do Claude, não do tribunal.</li>
+      <li>Prazos são estimados em dias úteis a partir da data da publicação, considerando o feriado de 20/11. Feriados locais e suspensões de expediente não entram na conta.</li>
+      <li>"Possível falha" é um alerta para conferência: aponta o trecho do teor que motivou o sinal.</li>
+      <li>Os botões de e-mail aparecem onde há sinal de falha ou item crítico com providência. Cada clique registra um pedido; o Claude escreve o rascunho no padrão do escritório (na cadeia do processo, quando existe) e o deixa na pasta Rascunhos, sem enviar. O link do rascunho aparece aqui quando ele fica pronto.</li>
+      <li>Quando o mesmo teor chega em dois e-mails, o segundo aparece só na lista completa, marcado como repetido, e não entra nas contagens.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  // ---------- cálculos ----------
+  dash.calc('resumo', {
+    title: 'Resumo da leitura',
+    description: 'Totais da leitura; prazos comparados com a data de hoje.',
+    inputs: ['publicacoes'],
+    fn: (publicacoes) => {
+      const iso = (s) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : null; };
+      const hoje = new Date(); const h = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0');
+      const d7 = new Date(hoje.getTime() + 7 * 864e5); const h7 = d7.getFullYear() + '-' + String(d7.getMonth() + 1).padStart(2, '0') + '-' + String(d7.getDate()).padStart(2, '0');
+      const unicas = publicacoes.filter((r) => !r.duplicata_de);
+      const comPrazo = unicas.map((r) => iso(r.prazo_fim)).filter(Boolean);
+      return [{
+        total: publicacoes.length,
+        repetidas: publicacoes.length - unicas.length,
+        novas: unicas.filter((r) => r.nova === true).length,
+        falhas: unicas.filter((r) => r.alerta_falha === true).length,
+        falhas_altas: unicas.filter((r) => r.alerta_falha === true && r.gravidade_falha === 'alta').length,
+        criticas: unicas.filter((r) => r.relevancia === 'crítica').length,
+        vencidos: comPrazo.filter((d) => d < h).length,
+        prazos_7d: comPrazo.filter((d) => d >= h && d <= h7).length,
+        audiencias: unicas.filter((r) => r.audiencia_data).length,
+      }];
+    },
+  });
+
+  dash.calc('por_responsavel', {
+    title: 'Publicações por responsável',
+    description: 'Contagem por responsável interno no Lysis.',
+    inputs: ['publicacoes'],
+    fn: (publicacoes) => {
+      const iso = (s) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : null; };
+      const hoje = new Date(); const h = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0');
+      const g = new Map();
+      for (const r of publicacoes.filter((x) => !x.duplicata_de)) {
+        const k = r.responsavel || 'Sem responsável';
+        if (!g.has(k)) g.set(k, { responsavel: k, total: 0, criticas: 0, falhas: 0, vencidos: 0, nao_realizadas: 0 });
+        const o = g.get(k);
+        o.total += 1;
+        if (r.relevancia === 'crítica') o.criticas += 1;
+        if (r.alerta_falha === true) o.falhas += 1;
+        const p = iso(r.prazo_fim); if (p && p < h) o.vencidos += 1;
+        if (r.realizado === 'Não') o.nao_realizadas += 1;
+      }
+      return [...g.values()].sort((a, b) => b.falhas - a.falhas || b.criticas - a.criticas || b.total - a.total);
+    },
+  });
+
+  // ---------- utilitários (compartilhados pelas outras partes do script) ----------
+  window.pb = {
+    iso: (s) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : null; },
+    hoje: () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
+    el: (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; },
+    pill: (text, kind) => { const e = document.createElement('span'); e.className = 'pb-pill ' + (kind || 'muted'); e.textContent = text; return e; },
+    safeLink: (url, text) => {
+      if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return null;
+      const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'pb-link'; a.textContent = text; return a;
+    },
+    relKind: (r) => ({ 'crítica': 'bad', 'alta': 'warn', 'média': 'muted', 'baixa': 'muted' }[r] || 'muted'),
+    favKind: (f) => ({ 'sim': 'ok', 'não': 'bad', 'parcial': 'warn' }[f] || 'muted'),
+    favText: (f) => ({ 'sim': 'Favorável', 'não': 'Desfavorável', 'parcial': 'Parcial', 'neutro': 'Neutro' }[f] || 'n/d'),
+    nome: (s) => (s || '').toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase()).replace(/\s(De|Da|Do|Dos|Das|E)\s/g, (m) => m.toLowerCase()),
+    situacao: (prazoFim) => {
+      const p = window.pb.iso(prazoFim); if (!p) return null;
+      const h = window.pb.hoje();
+      if (p < h) return ['Vencido', 'bad'];
+      if (p === h) return ['Vence hoje', 'bad'];
+      const dias = Math.round((new Date(p + 'T12:00:00') - new Date(h + 'T12:00:00')) / 864e5);
+      if (dias <= 3) return ['Em ' + dias + (dias === 1 ? ' dia' : ' dias'), 'warn'];
+      return ['Em ' + dias + ' dias', 'muted'];
+    },
+    DEST: { time: 'ao responsável', controladoria: 'à controladoria', ambos: 'ao responsável e à controladoria' },
+    pedidos: () => {
+      const p = dash.data('pedidos'); const m = new Map();
+      if (p.status === 'ok' && Array.isArray(p.data)) for (const x of p.data) if (x && x.id) m.set(x.id, x);
+      return m;
+    },
+    emailBox: (r, pedidos) => {
+      if (!r.email_para) return null;
+      const pb = window.pb; const box = pb.el('div', 'pb-mail'); const ped = pedidos.get(r.chave);
+      if (ped && ped.status === 'criado') {
+        box.append(pb.pill('Rascunho criado', 'ok'));
+        const a = pb.safeLink(ped.rascunho_link, 'Abrir rascunho no Outlook'); if (a) box.append(a);
+        if (ped.para) box.append(pb.el('span', 'pb-sub', 'Para: ' + ped.para));
+        return box;
+      }
+      if (ped && ped.status === 'pendente') { box.append(pb.pill('Rascunho pedido · aguardando o Claude', 'warn')); return box; }
+      if (ped && ped.status === 'erro') { box.append(pb.pill('O rascunho não foi criado', 'bad')); if (ped.erro) box.append(pb.el('span', 'pb-sub', ped.erro)); }
+      const btn = pb.el('button', 'pb-btn', 'Gerar rascunho de e-mail ' + pb.DEST[r.email_para]); btn.type = 'button';
+      const msg = pb.el('span', 'pb-sub'); msg.hidden = true;
+      btn.addEventListener('click', () => pb.pedirRascunho(r, btn, msg));
+      box.append(btn, msg);
+      return box;
+    },
+    pedirRascunho: async (r, btn, msg) => {
+      const pb = window.pb;
+      btn.disabled = true; msg.hidden = false; msg.textContent = 'Registrando o pedido…';
+      let comments = null, anchor = null;
+      try {
+        comments = await claude.use('comments');
+        if (comments && (await comments.canSendToClaude()) === 'available') anchor = await comments.anchorFor(btn.closest('[data-chave]') || btn);
+      } catch (e) { anchor = null; }
+      try {
+        const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+        if (!db) throw new Error('db indisponível');
+        const uid = user ? await user.id() : null;
+        await db.doc('data/emails/pedidos/' + r.chave).set({
+          chave: r.chave, n: r.n, processo: r.processo || '', partes: r.partes || '', destino: r.email_para,
+          responsavel: r.responsavel || '', status: 'pendente', pedido_em: new Date().toISOString(), pedido_por: uid,
+        });
+      } catch (e) {
+        msg.textContent = 'O pedido não foi salvo. Só quem edita o painel pode pedir rascunhos.'; btn.disabled = false; return;
+      }
+      let avisado = false;
+      if (anchor) {
+        try {
+          await comments.sendToClaude({ anchor, text: 'Gerar rascunho de e-mail ' + pb.DEST[r.email_para] + ': processo ' + (r.processo || '') + ' (' + (r.partes || '') + '). Pedido ' + r.chave + '.' });
+          avisado = true;
+        } catch (e) { avisado = false; }
+      }
+      msg.textContent = avisado ? 'Pedido enviado ao Claude.' : 'Pedido registrado. O Claude cria o rascunho na próxima verificação.';
+    },
+    filtros: { busca: '', resp: '', rel: '', falha: false, nova: false, mail: false },
+  };
+
+  // ---------- números ----------
+  const num = (field) => (el) => {
+    el.classList.remove('dash-skeleton');
+    const r = dash.data('resumo');
+    el.textContent = r.status === 'ok' && r.data && r.data[0] ? String(r.data[0][field]) : '–';
+  };
+  for (const [name, field] of [['t-novas', 'novas'], ['t-total', 'total'], ['t-falhas', 'falhas'], ['t-criticas', 'criticas'], ['k-falhas', 'falhas'], ['k-falhas-altas', 'falhas_altas'], ['k-criticas', 'criticas'], ['k-vencidos', 'vencidos'], ['k-semana', 'prazos_7d'], ['k-aud', 'audiencias'], ['k-total', 'total'], ['k-rep', 'repetidas'], ['k-novas', 'novas']]) dash.draw(name, num(field));
+
+  dash.draw('t-lido', (el) => {
+    el.classList.remove('dash-skeleton');
+    const d = dash.data('publicacoes');
+    el.textContent = d.status === 'ok' && d.data.length ? d.data[0].lido_em : '–';
+  });
+
+  dash.draw('k-periodo', (el) => {
+    const d = dash.data('publicacoes');
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '–'; return; }
+    const ds = d.data.map((r) => window.pb.iso(r.data)).filter(Boolean).sort();
+    const br = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
+    el.textContent = ds.length ? 'publicadas de ' + br(ds[0]) + ' a ' + br(ds[ds.length - 1]) : '';
+  });
+
+  dash.draw('t-prox', (el) => {
+    const d = dash.data('publicacoes');
+    if (d.status !== 'ok') { el.textContent = ''; return; }
+    const h = window.pb.hoje();
+    const futuros = d.data.filter((r) => { if (r.duplicata_de) return false; const p = window.pb.iso(r.prazo_fim); return p && p >= h; }).sort((a, b) => window.pb.iso(a.prazo_fim) < window.pb.iso(b.prazo_fim) ? -1 : 1);
+    if (!futuros.length) { el.textContent = 'Nenhum prazo em aberto a partir de hoje.'; return; }
+    const r = futuros[0];
+    el.textContent = 'O próximo prazo vence em ' + r.prazo_fim + ' (' + (r.partes || r.processo) + ').';
+  });
+
+  // ---------- falhas ----------
+  dash.draw('falhas', (el) => {
+    el.classList.remove('dash-skeleton');
+    const d = dash.data('publicacoes');
+    if (d.status === 'error') { el.replaceChildren(window.pb.el('p', 'pb-empty', 'Não foi possível carregar as publicações.')); return; }
+    if (d.status !== 'ok') { el.replaceChildren(window.pb.el('p', 'pb-empty', '–')); return; }
+    const ordem = { alta: 0, 'média': 1, baixa: 2 };
+    const rows = d.data.filter((r) => !r.duplicata_de && r.alerta_falha === true).sort((a, b) => (ordem[a.gravidade_falha] ?? 3) - (ordem[b.gravidade_falha] ?? 3) || ((window.pb.iso(b.data) || '') < (window.pb.iso(a.data) || '') ? -1 : 1));
+    if (!rows.length) { el.replaceChildren(window.pb.el('p', 'pb-empty', 'Nenhum sinal de falha do nosso time nesta leitura.')); return; }
+    const ped = window.pb.pedidos();
+    el.replaceChildren(...rows.map((r) => {
+      const g = r.gravidade_falha === 'alta' ? 'g-alta' : r.gravidade_falha === 'média' ? 'g-media' : 'g-baixa';
+      const c = window.pb.el('article', 'pb-card ' + g); c.dataset.chave = r.chave || '';
+      const top = window.pb.el('div', 'pb-card-top');
+      top.append(window.pb.pill('Gravidade ' + (r.gravidade_falha || 'n/d'), r.gravidade_falha === 'alta' ? 'bad' : r.gravidade_falha === 'média' ? 'warn' : 'muted'));
+      top.append(window.pb.el('span', 'pb-proc', r.processo || ''));
+      top.append(window.pb.el('span', null, [r.tribunal, r.data].filter(Boolean).join(' · ')));
+      if (r.nova === true) top.append(window.pb.pill('nova', 'ok'));
+      c.append(top);
+      c.append(window.pb.el('p', 'pb-card-partes', r.partes || ''));
+      const mot = window.pb.el('p', 'pb-card-motivo'); const b = window.pb.el('b', null, 'Sinal: '); mot.append(b, document.createTextNode(r.motivo_falha || '')); c.append(mot);
+      if (r.trecho_chave) c.append(window.pb.el('blockquote', 'pb-quote', '“' + r.trecho_chave + '”'));
+      if (r.providencia) { const p = window.pb.el('p', 'pb-card-motivo'); p.append(window.pb.el('b', null, 'Providência: '), document.createTextNode(r.providencia)); c.append(p); }
+      const foot = window.pb.el('div', 'pb-card-foot');
+      foot.append(window.pb.el('span', null, window.pb.nome(r.responsavel)));
+      if (r.prazo_fim) { const s = window.pb.situacao(r.prazo_fim); foot.append(window.pb.pill('Prazo ' + r.prazo_fim + (s ? ' · ' + s[0] : ''), s ? s[1] : 'muted')); }
+      if (r.realizado === 'Não') foot.append(window.pb.pill('Ciência não registrada no Lysis', 'warn'));
+      const a = window.pb.safeLink(r.link_email, 'Abrir e-mail'); if (a) foot.append(a);
+      c.append(foot);
+      const caixa = window.pb.emailBox(r, ped); if (caixa) c.append(caixa);
+      return c;
+    }));
+  });
+
+  // ---------- prazos ----------
+  dash.draw('prazos', (tb) => {
+    const d = dash.data('publicacoes');
+    const msg = (t) => { const tr = document.createElement('tr'); const td = window.pb.el('td', null, t); td.colSpan = 8; tr.append(td); tb.replaceChildren(tr); };
+    if (d.status === 'error') return msg('Não foi possível carregar as publicações.');
+    if (d.status !== 'ok') return msg('–');
+    const ped = window.pb.pedidos();
+    const rows = d.data.filter((r) => !r.duplicata_de && window.pb.iso(r.prazo_fim)).sort((a, b) => window.pb.iso(a.prazo_fim) < window.pb.iso(b.prazo_fim) ? -1 : window.pb.iso(a.prazo_fim) > window.pb.iso(b.prazo_fim) ? 1 : 0);
+    if (!rows.length) return msg('Nenhum prazo identificado.');
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = String(r.n);
+      const s = window.pb.situacao(r.prazo_fim);
+      const tdS = document.createElement('td'); if (s) tdS.append(window.pb.pill(s[0], s[1])); if (r.nova === true) { tdS.append(document.createElement('br'), window.pb.pill('nova', 'ok')); }
+      tr.dataset.chave = r.chave || '';
+      const tdE = document.createElement('td'); const caixa = window.pb.emailBox(r, ped); if (caixa) tdE.append(caixa);
+      tr.append(window.pb.el('td', 'num', r.prazo_fim), tdS, window.pb.el('td', 'pb-proc', r.processo || ''), window.pb.el('td', null, r.partes || ''), window.pb.el('td', 'wide', r.providencia || ''), window.pb.el('td', 'num', r.prazo_dias == null ? '' : String(r.prazo_dias)), window.pb.el('td', null, window.pb.nome(r.responsavel)), tdE);
+      return tr;
+    }));
+  });
+
+  // ---------- audiências ----------
+  dash.draw('audiencias', (el) => {
+    el.classList.remove('dash-skeleton');
+    const d = dash.data('publicacoes');
+    if (d.status === 'error') { el.replaceChildren(window.pb.el('p', 'pb-empty', 'Não foi possível carregar as publicações.')); return; }
+    if (d.status !== 'ok') { el.replaceChildren(window.pb.el('p', 'pb-empty', '–')); return; }
+    const rows = d.data.filter((r) => !r.duplicata_de && r.audiencia_data).sort((a, b) => (window.pb.iso(a.audiencia_data) || '') < (window.pb.iso(b.audiencia_data) || '') ? -1 : 1);
+    if (!rows.length) { el.replaceChildren(window.pb.el('p', 'pb-empty', 'Nenhuma audiência designada nas publicações lidas.')); return; }
+    el.replaceChildren(...rows.map((r) => {
+      const c = window.pb.el('article', 'pb-aud-item');
+      c.append(window.pb.el('span', 'pb-aud-when', r.audiencia_data + (r.audiencia_hora ? ' · ' + r.audiencia_hora : '')));
+      c.append(window.pb.el('span', 'pb-card-partes', r.partes || ''));
+      c.append(window.pb.el('span', 'pb-sub', [r.audiencia_tipo, r.audiencia_modo, r.tribunal].filter(Boolean).join(' · ')));
+      const foot = window.pb.el('div', 'pb-card-foot'); foot.append(window.pb.el('span', 'pb-proc', r.processo || ''), window.pb.el('span', null, window.pb.nome(r.responsavel)));
+      const s = window.pb.situacao(r.audiencia_data); if (s && s[0] === 'Vencido') foot.append(window.pb.pill('Já ocorreu', 'muted'));
+      c.append(foot);
+      return c;
+    }));
+  });
+
+  // ---------- decisões ----------
+  dash.draw('decisoes', (tb) => {
+    const d = dash.data('publicacoes');
+    const msg = (t) => { const tr = document.createElement('tr'); const td = window.pb.el('td', null, t); td.colSpan = 6; tr.append(td); tb.replaceChildren(tr); };
+    if (d.status === 'error') return msg('Não foi possível carregar as publicações.');
+    if (d.status !== 'ok') return msg('–');
+    const atos = ['sentença', 'acórdão', 'decisão'];
+    const rows = d.data.filter((r) => !r.duplicata_de && atos.includes(r.tipo_ato) && (r.relevancia === 'crítica' || r.relevancia === 'alta'))
+      .sort((a, b) => (a.relevancia === b.relevancia ? 0 : a.relevancia === 'crítica' ? -1 : 1) || ((window.pb.iso(b.data) || '') < (window.pb.iso(a.data) || '') ? -1 : 1));
+    if (!rows.length) return msg('Nenhuma decisão relevante nesta leitura.');
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = String(r.n);
+      const tdF = document.createElement('td'); tdF.append(window.pb.pill(window.pb.favText(r.favoravel), window.pb.favKind(r.favoravel)));
+      tr.append(window.pb.el('td', 'num', r.data || ''), window.pb.el('td', null, r.tipo_ato || ''), tdF, window.pb.el('td', null, r.partes || ''), window.pb.el('td', 'wide', r.resumo || ''), window.pb.el('td', null, window.pb.nome(r.responsavel)));
+      return tr;
+    }));
+  });
+
+  // ---------- por responsável ----------
+  dash.draw('resp', (tb) => {
+    const d = dash.data('por_responsavel');
+    const msg = (t) => { const tr = document.createElement('tr'); const td = window.pb.el('td', null, t); td.colSpan = 6; tr.append(td); tb.replaceChildren(tr); };
+    if (d.status === 'error') return msg('Não foi possível calcular.');
+    if (d.status !== 'ok' || !Array.isArray(d.data)) return msg('–');
+    tb.replaceChildren(...d.data.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = r.responsavel;
+      tr.append(window.pb.el('td', null, window.pb.nome(r.responsavel)), ...['total', 'criticas', 'falhas', 'vencidos', 'nao_realizadas'].map((k) => window.pb.el('td', 'num', String(r[k]))));
+      return tr;
+    }));
+  });
+
+  // ---------- lista completa ----------
+  dash.draw('f-resp', (sel) => {
+    const d = dash.data('publicacoes');
+    const nomes = d.status === 'ok' ? [...new Set(d.data.map((r) => r.responsavel).filter(Boolean))].sort() : [];
+    sel.replaceChildren(new Option('Todos os responsáveis', ''), ...nomes.map((n) => new Option(window.pb.nome(n), n)));
+    sel.value = window.pb.filtros.resp;
+  });
+
+  const filtrar = () => {
+    const d = dash.data('publicacoes');
+    if (d.status !== 'ok') return [];
+    const f = window.pb.filtros; const q = f.busca.trim().toLowerCase();
+    return d.data.filter((r) => (!f.resp || r.responsavel === f.resp) && (!f.rel || r.relevancia === f.rel) && (!f.falha || r.alerta_falha === true) && (!f.nova || r.nova === true) && (!f.mail || !!r.email_para)
+      && (!q || [r.partes, r.processo, r.resumo, r.providencia, r.tribunal, r.tipo_acao, r.trecho_chave].join(' ').toLowerCase().includes(q)))
+      .sort((a, b) => ((window.pb.iso(b.data) || '') < (window.pb.iso(a.data) || '') ? -1 : (window.pb.iso(b.data) || '') > (window.pb.iso(a.data) || '') ? 1 : b.n - a.n));
+  };
+  window.pb.filtrar = filtrar;
+
+  dash.draw('f-count', (el) => {
+    const d = dash.data('publicacoes');
+    el.textContent = d.status === 'ok' ? window.pb.filtrar().length + ' de ' + d.data.length : '';
+  });
+
+  dash.draw('todas', (tb) => {
+    const d = dash.data('publicacoes');
+    const msg = (t) => { const tr = document.createElement('tr'); const td = window.pb.el('td', null, t); td.colSpan = 7; tr.append(td); tb.replaceChildren(tr); };
+    if (d.status === 'error') return msg('Não foi possível carregar as publicações.');
+    if (d.status !== 'ok') return msg('–');
+    const rows = window.pb.filtrar();
+    if (!rows.length) return msg('Nenhuma publicação com esses filtros.');
+    const ped = window.pb.pedidos();
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = String(r.n); tr.dataset.chave = r.chave || '';
+      const tdR = document.createElement('td'); tdR.append(window.pb.pill(r.relevancia || 'n/d', window.pb.relKind(r.relevancia)));
+      if (r.alerta_falha === true) { tdR.append(document.createElement('br'), window.pb.pill('possível falha', 'bad')); }
+      if (r.duplicata_de) { tdR.append(document.createElement('br'), window.pb.pill('e-mail repetido', 'muted')); }
+      if (r.nova === true) { tdR.append(document.createElement('br'), window.pb.pill('nova', 'ok')); }
+      const tdP = document.createElement('td'); tdP.append(window.pb.el('div', null, r.partes || ''), window.pb.el('div', 'pb-proc pb-sub', r.processo || ''));
+      const tdS = document.createElement('td'); tdS.className = 'wide';
+      const det = document.createElement('details'); det.append(window.pb.el('summary', null, r.resumo || ''));
+      const box = window.pb.el('div', 'pb-det');
+      const linha = (rot, txt) => { if (!txt) return; const p = document.createElement('p'); p.append(window.pb.el('b', null, rot + ': '), document.createTextNode(txt)); box.append(p); };
+      linha('Providência', r.providencia);
+      if (r.prazo_fim) linha('Prazo', r.prazo_fim + (r.prazo_dias ? ' (' + r.prazo_dias + ' dias)' : ''));
+      linha('Ação', r.tipo_acao);
+      linha('Cliente', r.cliente);
+      if (r.alerta_falha === true) linha('Sinal de falha', r.motivo_falha);
+      if (r.trecho_chave) box.append(window.pb.el('blockquote', 'pb-quote', '“' + r.trecho_chave + '”'));
+      const a = window.pb.safeLink(r.link_email, 'Abrir e-mail'); if (a) { const p = document.createElement('p'); p.append(a); box.append(p); }
+      const caixa = window.pb.emailBox(r, ped); if (caixa) box.append(caixa);
+      det.append(box); tdS.append(det);
+      if (r.email_para && !det.open) { const st = ped.get(r.chave); tdR.append(document.createElement('br'), window.pb.pill(st && st.status === 'criado' ? 'rascunho criado' : st && st.status === 'pendente' ? 'rascunho pedido' : 'e-mail sugerido', st && st.status === 'criado' ? 'ok' : 'warn')); }
+      tr.append(window.pb.el('td', 'num', r.data || ''), tdR, window.pb.el('td', null, r.tribunal || ''), tdP, window.pb.el('td', null, r.tipo_ato || ''), tdS, window.pb.el('td', null, window.pb.nome(r.responsavel)));
+      return tr;
+    }));
+  });
+
+  // ---------- filtros (só escutam e redesenham) ----------
+  const redesenhar = () => { dash.draw('todas'); dash.draw('f-count'); };
+  for (const inp of document.querySelectorAll('#f-busca')) inp.addEventListener('input', () => { window.pb.filtros.busca = inp.value; redesenhar(); });
+  for (const sel of document.querySelectorAll('#f-resp')) sel.addEventListener('change', () => { window.pb.filtros.resp = sel.value; redesenhar(); });
+  for (const sel of document.querySelectorAll('#f-rel')) sel.addEventListener('change', () => { window.pb.filtros.rel = sel.value; redesenhar(); });
+  for (const cb of document.querySelectorAll('#f-falha')) cb.addEventListener('change', () => { window.pb.filtros.falha = cb.checked; redesenhar(); });
+  for (const cb of document.querySelectorAll('#f-mail')) cb.addEventListener('change', () => { window.pb.filtros.mail = cb.checked; redesenhar(); });
+  for (const cb of document.querySelectorAll('#f-nova')) cb.addEventListener('change', () => { window.pb.filtros.nova = cb.checked; redesenhar(); });
+</script>
