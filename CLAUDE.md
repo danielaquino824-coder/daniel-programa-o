@@ -81,3 +81,11 @@ Tirado dos e-mails que o Daniel envia pelo Outlook:
   ainda não vencido.
 - Cada colega recebe um aviso só para ele(a). Daniel e Paulo não recebem aviso: aparecem
   só no resumo enviado ao Daniel.
+
+## Painel da Firma (carteira com a Amanda Oliveira)
+
+- Análise e sugestão de resposta por cadeia: `ferramentas/firma_cadeias.json`.
+- `ferramentas/rascunho_cadeia.py --cadeia <slug>` cria, sem enviar, um ENC da cadeia
+  só para a Amanda Oliveira (com menção, análise e sugestão em citação). Não duplica.
+- O botão do painel dispara a tarefa agendada "Rascunho de cadeia da Firma para a Amanda"
+  (trig_0167sbwSoXnX5R7di3suhD6o) com o texto `cadeia: <slug>`.
