@@ -1,0 +1,311 @@
+{
+ "gerado_em": "2026-12-14",
+ "responsavel": [
+  "Amanda Oliveira",
+  "amanda.oliveira@raa.adv.br"
+ ],
+ "cadeias": [
+  {
+   "slug": "fabio-farias-3018120",
+   "titulo": "Cumprimento de Sentença 3018120 – FB x Fabio Farias (apto 800, Ed. Juan Gris)",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQAKyCF9tEDUcgoF-SunEf6gw=",
+   "analise_ate": "2026-12-14T14:00:02Z",
+   "prioridade": "alta",
+   "aguardando": "Ivna, desde 10/12 (“Temos alguma evolução?”). A Dra. Amanda Arraes encaminhou ao Daniel e à Amanda hoje, 14/12, com PSC.",
+   "situacao": "Em 30/11 o Eduardo informou à Firma que iria peticionar pedindo: rejeição do pedido de liberação dos R$ 7.735,34 e transferência à FB; novos bloqueios e pesquisas patrimoniais do Fábio; intimação pessoal para lavrar a escritura e pagar o saldo (multa de 10% e honorários de 10%); e ofício à Prefeitura para lançar o IPTU em nome dos compradores. O prazo interno era 03/12. No mesmo dia a Gisele informou que o IPTU já foi transferido para o Fábio por processo administrativo (CND emitida em nome da FB). Como os executados moram no apartamento, a penhora do imóvel depende de busca patrimonial antes (presunção de bem de família). A Ivna cobrou andamento em 10/12 e ninguém respondeu. Esta cadeia também absorve o substabelecimento “Demanda Juan Griss” (19/11).",
+   "responder": [
+    "Se a manifestação de 03/12 foi protocolada e o que o juízo decidiu desde então.",
+    "Que o ofício à Prefeitura deixou de ser necessário, porque o IPTU já está em nome do Fábio.",
+    "O próximo passo sobre o apartamento: busca patrimonial antes da penhora dos direitos aquisitivos."
+   ],
+   "verificar": "Conferir no PJe se a manifestação foi protocolada até 03/12 e se o substabelecimento correto do Valença para o RAA está nos autos (em 23/11 a Ivna avisou que o Valença juntou o substabelecimento errado e o processo saiu da fila de conclusão). Se a petição não foi protocolada, protocolar hoje e ajustar o texto.",
+   "rotulo": "Sugestão de resposta à Ivna",
+   "sugestao": [
+    "@Ivna Gouveia, boa tarde! Tudo bem?",
+    "Passo a acompanhar este processo e peço desculpas pela demora no retorno.",
+    "Em 03/12, protocolamos a manifestação em que pedimos: (i) a rejeição do pedido de liberação dos R$ 7.735,34 bloqueados e a transferência do valor à FB; (ii) novos bloqueios nas contas dos executados e pesquisas de veículos, imóveis e declarações de imposto de renda do Fábio; e (iii) a intimação pessoal dos dois para lavrar a escritura e pagar o saldo atualizado, com multa de 10% e honorários de 10%. O processo aguarda decisão.",
+    "Com a informação da Gisele de que o IPTU já foi transferido para o Fábio, o pedido de ofício à Prefeitura deixou de ser necessário.",
+    "Quanto ao apartamento, como os executados residem nele, há presunção de bem de família. Por isso, concluiremos a busca patrimonial antes de pedir a penhora dos direitos sobre o apto 800.",
+    "Assim que houver decisão, retornamos."
+   ],
+   "prazo": "Hoje, 14/12. Está sem resposta desde 10/12 e já chegou à diretoria."
+  },
+  {
+   "slug": "liga-steel-1005169",
+   "titulo": "Liga Steel x FIDC Firma Plus – Ação Declaratória 1005169-73.2026.8.13.0301 (Igarapé/MG)",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQADY_jsl-vE-QkZvwsxkVFgs=",
+   "analise_ate": "2026-12-14T10:45:13Z",
+   "prioridade": "alta",
+   "aguardando": "Ivna, desde 10/12 (pediu a lista de documentos). Em 11/12 o Eduardo propôs uma reunião, sem data marcada.",
+   "situacao": "A Liga Steel ajuizou em 01/12 ação para declarar inexigíveis as duplicatas das NFs 8.959, 8.972 e 10.779 (R$ 843 mil questionados, R$ 454,9 mil protestados) e pediu tutela de urgência para cancelar ou suspender os protestos do FIDC, com caução de R$ 910,7 mil em estoque. Alega vício nas bobinas, que a Ferreira Logística reconheceu o problema e prometeu recomprar os títulos, e que o FIDC sabia do vício. O despacho inicial foi enviado em 10/12. A Ivna pediu a lista de documentos; o Eduardo disse que já temos tudo e propôs reunião. Em 11/12 a Controladoria (Rodrigo) perguntou se há outros prazos a cadastrar. Atenção: a NF 10.779 é a mesma da habilitação do crédito da FB na recuperação judicial da Ferreira Logística.",
+   "responder": [
+    "Situação da tutela (deferida ou não) e da citação do FIDC, com o prazo de contestação.",
+    "Datas para a reunião.",
+    "A lista de documentos que a Ivna pediu."
+   ],
+   "verificar": "Consultar o processo no PJe do TJMG: se a tutela foi apreciada e se o FIDC já foi citado. Havendo citação, pedir à Controladoria o cadastro do prazo de contestação, respondendo ao e-mail do Rodrigo de 11/12.",
+   "rotulo": "Sugestão de resposta à Ivna",
+   "sugestao": [
+    "@Ivna Gouveia, boa tarde! Tudo bem?",
+    "Passo a acompanhar este processo com a saída do Eduardo.",
+    "[Situação: a tutela de urgência foi / ainda não foi apreciada; o FIDC foi / ainda não foi citado; o prazo de contestação vence em __.]",
+    "Para a defesa, usaremos os documentos abaixo. Peço que confirmem se há algo além disso: contrato de cessão entre a Ferreira Logística e o FIDC Firma Plus e termos de cessão das duplicatas das NFs 8.959, 8.972 e 10.779; comprovantes de entrega ou aceite das mercadorias; notificação da cessão enviada à Liga Steel; instrumentos de protesto; termos de recompra e comprovantes de pagamento, inclusive da recompra mencionada na inicial; e conversas com a Liga Steel ou com a Ferreira sobre o alegado vício.",
+    "Sugerimos uma reunião para definirmos a estratégia. Temos disponibilidade em __/12, às __h, ou em __/12, às __h. Qual horário fica melhor para vocês?"
+   ],
+   "prazo": "Hoje, 14/12. Há risco de prazo processual."
+  },
+  {
+   "slug": "msg-execucao",
+   "titulo": "Ação contra a MSG – execução (FIDC Firma x MSG Indústria e Jocelito)",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQAPAqOT8qWNZBtej2C-pc-cs=",
+   "analise_ate": "2026-12-11T20:06:35Z",
+   "prioridade": "alta",
+   "aguardando": "Gisele, desde 11/12 às 17h06.",
+   "situacao": "Em 11/12 o Eduardo mandou a análise: execução de título extrajudicial com arresto cautelar contra a MSG (cedente coobrigada, cl. 11.1) e o Jocelito (devedor solidário). Recomendou não incluir a Danielle, que só assinou o contrato-mãe (risco real de exclusão; para ela, ação monitória própria). Sugeriu Sobral/CE: o contrato elege Fortaleza (cl. 19.1), mas a 20ª Vara Cível de Fortaleza já declinou da competência em outra execução do Firma FIDC (art. 63, § 5º, do CPC). A Gisele respondeu: concorda com o cálculo pelo IPCA; quer incluir a Danielle; mandará os ARs da notificação de setembro para avaliarmos a multa de 10%; pergunta se é viável ajuizar em São Paulo, sede do Fundo; procuração e termos da Moageira Serra estão a caminho.",
+   "responder": [
+    "Danielle: a Firma decidiu contra a nossa recomendação. Registrar o risco por escrito (exclusão e honorários em favor dela) e pedir confirmação, oferecendo a monitória como alternativa.",
+    "São Paulo: não recomendamos (art. 781, I, do CPC: domicílio do executado, foro de eleição ou local dos bens; a sede do exequente não está entre eles).",
+    "Multa de 10%: aguardar os ARs e conferir a cláusula do contrato que a prevê.",
+    "Confirmar que aguardamos a procuração e os documentos da Moageira Serra para protocolar."
+   ],
+   "verificar": "",
+   "rotulo": "Sugestão de resposta à Gisele",
+   "sugestao": [
+    "@Gisele Ferreira, boa tarde! Tudo bem?",
+    "Passo a acompanhar esta demanda com a saída do Eduardo. Seguem os retornos sobre os pontos do seu e-mail.",
+    "<b>Cálculo:</b> seguiremos com a planilha pelo IPCA.",
+    "<b>Danielle:</b> podemos incluí-la, mas reforço o risco. Ela assinou apenas o contrato-mãe e nenhum termo de cessão, e a defesa dela alegará a falta de título executivo quanto aos créditos cedidos. Se for excluída, a Firma pode ser condenada em honorários em favor dela. A alternativa mais segura é executar a MSG e o Jocelito e cobrar a Danielle em ação monitória própria. Peço que nos confirme qual caminho prefere.",
+    "<b>Foro:</b> não recomendamos São Paulo. A execução pode ser proposta no domicílio do executado, no foro de eleição ou no local dos bens (art. 781, I, do CPC). A sede do Fundo não está entre essas hipóteses, e o contrato elege Fortaleza. Ajuizar em São Paulo abriria espaço para a alegação de incompetência e para a remessa dos autos, com atraso justamente no arresto. Por isso, mantemos a sugestão de Sobral/CE, onde estão os executados e os bens a arrestar.",
+    "<b>Multa de 10%:</b> assim que recebermos os ARs da notificação de setembro, avaliamos a inclusão.",
+    "Ficamos no aguardo da procuração assinada e dos termos de cessão da Moageira Serra para o protocolo."
+   ],
+   "prazo": "Até 15/12."
+  },
+  {
+   "slug": "msg-notificacoes",
+   "titulo": "Notificações da MSG contestando duplicatas (resposta à contranotificação)",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQANg4JGTSEU89mueF2uHiaxs=",
+   "analise_ate": "2026-12-03T17:23:25Z",
+   "prioridade": "alta",
+   "aguardando": "Gisele: pediu orientação em 23/11, perguntou em 26/11 se recebemos e mandou novas notificações em 03/12. Nenhuma resposta nossa em três semanas.",
+   "situacao": "A MSG mandou notificações ao FIDC contestando 7 duplicatas (alega mercadoria não entregue), depois mais 2 (Armazém Soares) e outras em 03/12. A Firma informou que não operou as NFs 170.012 e 169.962 e mandou prova de que a própria cedente pagou a NF 167.951. Em 19/11 a Ivna também pediu que a análise das 29 matrículas fosse levada ao grupo com o Thiago, porque a MSG ofereceu, para repactuar a dívida, um imóvel de outra empresa e invadido. Desde então, a estratégia passou a ser a execução com arresto (cadeia “AÇÃO CONTRA A MSG”), e essas notificações reforçam a tese: a cedente responde pela existência dos créditos (cl. 2.7) e como coobrigada (cl. 11.1).",
+   "responder": [
+    "Confirmar o recebimento de todas as notificações (a Gisele perguntou expressamente em 26/11).",
+    "Orientação: não acatar a contestação, responder formalmente à MSG e usar as notificações na execução.",
+    "Excluir do cálculo as NFs não operadas (170.012 e 169.962) e abater a NF 167.951, paga pela cedente.",
+    "Alinhar com a Dra. Luisa Brasil (setor de notificações) a resposta formal à MSG."
+   ],
+   "verificar": "Conferir se a análise das matrículas foi levada ao grupo com o Thiago, como a Ivna pediu em 19/11, e se a planilha da execução já exclui as NFs não operadas.",
+   "rotulo": "Sugestão de resposta à Gisele",
+   "sugestao": [
+    "@Gisele Ferreira, boa tarde! Tudo bem?",
+    "Confirmamos o recebimento das notificações da MSG enviadas em 23/11, 26/11 e 03/12, e pedimos desculpas pela demora no retorno.",
+    "Nossa orientação é não acatar a contestação. Pelo contrato, a MSG responde pela existência e pela validade de cada crédito cedido (cláusula 2.7) e, além disso, como coobrigada pelo pagamento (cláusula 11.1). A alegação de que as mercadorias não foram entregues, se verdadeira, reforça a responsabilidade da própria cedente, que emitiu os títulos.",
+    "As notificações serão usadas como prova na execução que estamos preparando contra a MSG e o Jocelito. Excluiremos do cálculo as NFs 170.012 e 169.962, que não foram operadas, e abateremos a NF 167.951, paga pela cedente.",
+    "Em paralelo, o setor da Dra. Luisa Brasil preparará a resposta formal às notificações, com reserva de direitos."
+   ],
+   "prazo": "Até 15/12."
+  },
+  {
+   "slug": "super-max",
+   "titulo": "Notificação do sacado Comercial Super Max (cedente MSG)",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQAGxeRu3J2HBFjrMlCDUFpoQ=",
+   "analise_ate": "2026-11-26T20:42:42Z",
+   "prioridade": "alta",
+   "aguardando": "Gisele, desde 26/11 (“para ciência e providências”). Sem nenhuma resposta nossa.",
+   "situacao": "O sacado Super Max notificou o FIDC. A Firma esclareceu que não operou as NF-e 168.155, 170.394 e 170.595; que as NF-e 169.411 e 169.762 foram operadas e estão em aberto; e que baixou a negativação dessas duas em 25/11. Ninguém do RAA confirmou o recebimento nem disse quem responderia à notificação. Respostas a notificações são do setor da Dra. Luisa Brasil, como o próprio Eduardo orientou a Firma em 11/12.",
+   "responder": [
+    "Confirmar o recebimento e pedir desculpas pela demora.",
+    "Dizer quem prepara a resposta (setor da Dra. Luisa) e em que data.",
+    "Informar que as NF-e 169.411 e 169.762 entram na execução contra a MSG."
+   ],
+   "verificar": "Passar à Dra. Luisa com a cadeia e combinar a data da resposta antes de escrever à Firma.",
+   "rotulo": "Sugestão de resposta à Gisele",
+   "sugestao": [
+    "@Gisele Ferreira, boa tarde! Tudo bem?",
+    "Confirmamos o recebimento da notificação da Comercial Super Max e pedimos desculpas pela demora no retorno.",
+    "A resposta será preparada pelo setor da Dra. Luisa Brasil, que cuida das notificações extrajudiciais, e enviada até __/12. Nela, informaremos que o FIDC não operou as NF-e 168.155, 170.394 e 170.595 e, quanto às NF-e 169.411 e 169.762, que a cessão foi regular e que a cobrança seguirá contra a cedente MSG, coobrigada pelos títulos.",
+    "Os valores das NF-e 169.411 e 169.762 também serão incluídos na execução contra a MSG."
+   ],
+   "prazo": "Até 16/12."
+  },
+  {
+   "slug": "tavares-nobre",
+   "titulo": "Notificação do sacado Tavares e Nobre (cedente MSG)",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQAPqMHABwG39MgTGMDGKUBzs=",
+   "analise_ate": "2026-12-11T12:06:30Z",
+   "prioridade": "media",
+   "aguardando": "Gisele, desde 10/12 (pediu a elaboração da resposta). O Eduardo passou à Dra. Luisa em 11/12 só internamente; a cliente não teve retorno.",
+   "situacao": "O sacado notificou o FIDC em 08/12 alegando que não recebeu as mercadorias das NFs 169.456, 169.496 e 170.740. A Firma não operou a NF 170.740 e já baixou as negativações. Na análise da execução contra a MSG, o Eduardo listou a Tavares & Nobre (NFs 169.456 e 169.496) entre os sacados que negam o recebimento. Não há confirmação da Dra. Luisa de que assumiu.",
+   "responder": [
+    "Confirmar o recebimento e informar que o setor da Dra. Luisa fará a resposta, com data."
+   ],
+   "verificar": "Confirmar com a Dra. Luisa que ela assumiu e a data de entrega.",
+   "rotulo": "Sugestão de resposta à Gisele",
+   "sugestao": [
+    "@Gisele Ferreira, bom dia! Tudo bem?",
+    "Confirmamos o recebimento. A resposta à notificação da Tavares e Nobre será elaborada pelo setor da Dra. Luisa Brasil e enviada até __/12.",
+    "Registramos que a NF 170.740 não foi operada pelo FIDC e que as negativações já foram baixadas. As NFs 169.456 e 169.496 também serão consideradas na execução contra a MSG."
+   ],
+   "prazo": "Até 15/12."
+  },
+  {
+   "slug": "thiago-pegado-0807690",
+   "titulo": "Execução 0807690-79.2018.4.05.8103 – União x Thiago Pegado (Fazenda Algarobas I)",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQANBdCGEZp04dhlAHsSsubtA=",
+   "analise_ate": "2026-12-10T22:10:02Z",
+   "prioridade": "media",
+   "aguardando": "Ivna, desde 10/12 (“Acredito que o Thiago tenha mostrado a matrícula na nossa reunião, confere?”).",
+   "situacao": "O TRF5 afastou a fraude à execução e a penhora da fazenda (usucapião transitada); o AREsp da União aguarda o STJ. Em 30/11 a Ivna perguntou se precisávamos de algo, e o Eduardo pediu autorização para tirar a matrícula atualizada e sugeriu que a Firma revise o cadastro do imóvel no INCRA (CCIR) e no IDACE. A Ivna respondeu que o Thiago mostrou a matrícula na reunião e perguntou se confere. Ninguém respondeu.",
+   "responder": [
+    "A matrícula vista na reunião não basta: precisamos da certidão de inteiro teor recente para confirmar que não há penhora ou indisponibilidade averbada.",
+    "Pedir que enviem a certidão ou autorizem a emissão.",
+    "Reforçar a revisão do CCIR e do IDACE."
+   ],
+   "verificar": "",
+   "rotulo": "Sugestão de resposta à Ivna",
+   "sugestao": [
+    "@Ivna Gouveia, boa tarde! Tudo bem?",
+    "Sim, a matrícula foi apresentada na reunião. Para confirmarmos que não há penhora, indisponibilidade ou outra restrição averbada, precisamos de uma certidão de inteiro teor recente (emitida há no máximo 30 dias) da matrícula nº 10.544 do 5º Ofício de Sobral. Se a Firma ou o Thiago já tiverem a certidão, peço que nos enviem; se não, podemos solicitá-la, com a autorização de vocês.",
+    "Reforçamos também a recomendação de verificar o cadastro do imóvel no INCRA (CCIR) e no IDACE e, se for o caso, retificá-lo para o nome do Thiago.",
+    "O agravo em recurso especial da União segue aguardando apreciação no STJ. Avisaremos assim que houver movimentação."
+   ],
+   "prazo": "Até 16/12."
+  },
+  {
+   "slug": "v2-falencia",
+   "titulo": "Falência 0214749-22.2025.8.06.0001 – Firma x V2 Soluções",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQANkzmBXQxkWHue9akfKpX60=",
+   "analise_ate": "2026-12-04T13:27:53Z",
+   "prioridade": "media",
+   "aguardando": "Ivna, desde 04/12 (“Diante dos custos, entendo por não seguirmos.”). Ninguém acusou ciência.",
+   "situacao": "Na relação de credores publicada em 27/11, a Firma é a única credora quirografária (R$ 614.270,34), atrás apenas da União (R$ 183.891,99, preferencial). O Eduardo propôs impugnar para atualizar o crédito pela planilha (custas do incidente de R$ 4.054,18; prazo fatal em 07/12). A Ivna decidiu não seguir, por entender que o Alberto, dono real, já esvaziou o patrimônio. O prazo passou sem impugnação, por decisão da cliente, mas isso não ficou registrado na cadeia.",
+   "responder": [
+    "Acusar ciência, registrando que a impugnação não foi apresentada por orientação da Firma.",
+    "Explicar que o crédito continua habilitado pelo valor da relação de credores.",
+    "Sugerir uma medida sem custas: pedir que a administradora judicial apure o esvaziamento patrimonial (ação revocatória, art. 130, e desconsideração da personalidade jurídica, art. 82-A, da Lei nº 11.101/2005)."
+   ],
+   "verificar": "Pedir à Controladoria a baixa da providência de impugnação no Lysis, com a observação de que não foi apresentada por decisão da cliente.",
+   "rotulo": "Sugestão de resposta à Ivna",
+   "sugestao": [
+    "@Ivna Gouveia, boa tarde! Tudo bem?",
+    "Ciente. Conforme a sua orientação, não apresentamos a impugnação, e o crédito da Firma permanece habilitado pelo valor da relação de credores, de R$ 614.270,34, como único crédito quirografário.",
+    "Como há indícios de que o patrimônio da V2 foi esvaziado pelo Sr. Alberto, sugerimos uma medida sem custas: peticionar nos autos da falência pedindo que a administradora judicial apure esses atos e avalie as medidas cabíveis, como a ação revocatória (art. 130 da Lei nº 11.101/2005) e a desconsideração da personalidade jurídica para alcançar quem de fato controlava a empresa (art. 82-A da mesma lei). Podemos seguir?"
+   ],
+   "prazo": "Até 16/12."
+  },
+  {
+   "slug": "vetrus",
+   "titulo": "Ação contra a Vetrus S/A (antiga Pamesa) – créditos do FIDC",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQAPdQqVXWzQBOiyO19ZZkNI8=",
+   "analise_ate": "2026-12-08T18:39:49Z",
+   "prioridade": "media",
+   "aguardando": "Gisele, desde 08/12 (esclarecimentos sobre os créditos do FIDC). Sem resposta nossa na cadeia.",
+   "situacao": "Em 03/12 o Eduardo concluiu que a FM Securitizadora pode executar a Vetrus, o Marcus e a Luciana (contrato 833, NP 833, borderôs 50954 e 55005) e pediu esclarecimentos sobre os créditos do FIDC (termos 53255 e 54943). A execução da FM foi protocolada em 11/12 (nº 3131664-53.2026.8.06.0001) e comunicada à Ivna em outra cadeia. Em 08/12 a Gisele respondeu: não há contrato com coobrigação, nota promissória nem garantia no FIDC; o fundo é o Firma FIDC Padronizados I; os sacados Brasil Atacado e Red Panda dizem que não receberam mercadorias; as recompras foram por vencimento. Falta a nossa conclusão sobre os créditos do FIDC.",
+   "responder": [
+    "Informar o protocolo da execução da FM, com o número.",
+    "Conclusão sobre o FIDC: mesmo sem coobrigação, a Vetrus responde pela existência dos créditos (art. 295 do Código Civil). Se os sacados não receberam mercadorias, os créditos não existem e a cobrança é contra a Vetrus.",
+    "Via: ação monitória contra a Vetrus. Os créditos são posteriores ao pedido de recuperação (30/01/2024) e ficam fora do plano. Os sócios, só por desconsideração."
+   ],
+   "verificar": "Conferir se os termos de recompra estão assinados pela Vetrus e por duas testemunhas: se estiverem, valem como título executivo (art. 784, III, do CPC) e a cobrança pode ser por execução.",
+   "rotulo": "Sugestão de resposta à Gisele",
+   "sugestao": [
+    "@Gisele Ferreira, boa tarde! Tudo bem?",
+    "Obrigada pelos esclarecimentos. Informo que a execução da FM Securitizadora contra a Vetrus, o Marcus e a Luciana foi protocolada em 11/12, sob o nº 3131664-53.2026.8.06.0001.",
+    "Quanto aos créditos do Firma FIDC Padronizados I (termos 53255 e 54943): mesmo sem coobrigação, a cedente responde pela existência dos créditos que cedeu (art. 295 do Código Civil). Como a Brasil Atacado e a Red Panda afirmam não ter recebido mercadorias, os títulos não têm lastro, e a cobrança deve ser dirigida à Vetrus. Os créditos são posteriores ao pedido de recuperação judicial (30/01/2024) e, por isso, não se sujeitam ao plano.",
+    "Sem nota promissória ou contrato com coobrigação, a via indicada é a ação monitória contra a Vetrus. A inclusão dos sócios dependeria de pedido de desconsideração da personalidade jurídica, com base na emissão de títulos sem lastro. Podemos seguir com a ação?"
+   ],
+   "prazo": "Até 17/12."
+  },
+  {
+   "slug": "busca-ferreira",
+   "titulo": "Busca patrimonial – Carlos Roberto Ferreira (Ferreira Logística)",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQAFyAn7H87076gXILrXzXIms=",
+   "analise_ate": "2026-11-26T18:44:20Z",
+   "prioridade": "media",
+   "aguardando": "A Ivna aprovou a estratégia em 26/11; a busca de imóveis tinha prazo interno em 30/11. Nenhum resultado foi enviado à cliente.",
+   "situacao": "Processo 6003721-23.2026.8.16.0001. Com a concordância da Ivna, o Eduardo pediu à Controladoria a providência “Iniciar busca patrimonial de imóveis” para 30/11. Não há retorno à Firma sobre o resultado na caixa do Daniel.",
+   "responder": [
+    "Resultado da busca (ou previsão) e próximos passos."
+   ],
+   "verificar": "Ver no Lysis e na pasta do caso se a busca foi feita (CNIB, ONR/registros de imóveis, RENAJUD). Se não foi, iniciar e dar previsão à cliente.",
+   "rotulo": "Sugestão de resposta à Ivna",
+   "sugestao": [
+    "@Ivna Gouveia, boa tarde! Tudo bem?",
+    "Passo a acompanhar este caso com a saída do Eduardo. [Concluímos a busca patrimonial de imóveis em nome do Sr. Carlos Roberto Ferreira, com o seguinte resultado: __.] OU [A busca patrimonial está em andamento, e enviaremos o resultado até __/12.]",
+    "Com o resultado, indicaremos as medidas de constrição cabíveis."
+   ],
+   "prazo": "Até 17/12."
+  },
+  {
+   "slug": "busca-parente",
+   "titulo": "Falência 3000502-51.2026.8.06.0512 – Parente Atacarejo (busca patrimonial)",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQAHk71AJOKUQWjkXn-oCakOI=",
+   "analise_ate": "2026-11-26T20:08:55Z",
+   "prioridade": "media",
+   "aguardando": "A Ivna autorizou as pesquisas em 26/11; a providência era para 30/11. Nenhum resultado foi enviado à cliente.",
+   "situacao": "Em 11/11 a Geysyane pediu orientação sobre a falência da Parente Atacarejo, requerida pelo Contato FIDC (termo legal em 10/01/2026). Em 26/11 a Ivna concordou com a orientação do Eduardo e autorizou as pesquisas patrimoniais; a providência foi cadastrada para 30/11. Não há retorno à Firma sobre o resultado.",
+   "responder": [
+    "Resultado das pesquisas (ou previsão) e próximos passos.",
+    "Situação da habilitação do crédito da Firma na falência."
+   ],
+   "verificar": "Ver no Lysis se as pesquisas foram feitas e se o crédito da Firma foi habilitado no prazo do edital.",
+   "rotulo": "Sugestão de resposta à Ivna",
+   "sugestao": [
+    "@Ivna Gouveia, boa tarde! Tudo bem?",
+    "Passo a acompanhar este caso com a saída do Eduardo. [Concluímos as pesquisas patrimoniais, com o seguinte resultado: __.] OU [As pesquisas estão em andamento, e enviaremos o resultado até __/12.]",
+    "[Sobre a habilitação do crédito da Firma na falência: __.]"
+   ],
+   "prazo": "Até 17/12."
+  },
+  {
+   "slug": "cp-polpas",
+   "titulo": "Notificação do sacado CP Polpas (cedente Dimensão Nordeste)",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQAN0yUeaylT1MqCbvTTvE8fQ=",
+   "analise_ate": "2026-12-11T18:47:48Z",
+   "prioridade": "baixa",
+   "aguardando": "Gisele, desde 11/12. O Eduardo pediu que ela marque o setor da Dra. Luisa e deu PSC à Luisa; a Luisa não se manifestou.",
+   "situacao": "A CP Polpas contesta o pedido de compra da NF 704 da Dimensão Nordeste. A Firma operou só a primeira parcela, já quitada, sem negativação, e ainda vai mandar o contrato entre a Dimensão Nordeste e o FIDC Firma Plus. A demanda é do consultivo, mas ninguém confirmou à cliente que a resposta está sendo feita.",
+   "responder": [
+    "Só garantir que a Dra. Luisa assumiu e que a cliente tenha uma data."
+   ],
+   "verificar": "",
+   "rotulo": "Sugestão de mensagem à Dra. Luisa (na cadeia)",
+   "sugestao": [
+    "@Luisa Brasil, boa tarde! Tudo bem?",
+    "Assumi a carteira da Firma no estratégico e estou acompanhando as notificações de sacados. Você consegue confirmar à Gisele que o seu setor está com a resposta à notificação da CP Polpas e a data prevista de envio?"
+   ],
+   "prazo": "Até 16/12."
+  },
+  {
+   "slug": "brazfrig",
+   "titulo": "Brazfrig – análise pré-propositura de ação",
+   "conversa": "AAQkADVjZmIwZDMxLTA4MmItNGYyYS1iYTNjLWY0MmQ5MDNiYWQxOAAQAGl_VrUUrkE7s_In5ZDR4Sw=",
+   "analise_ate": "2026-12-14T13:50:43Z",
+   "prioridade": "baixa",
+   "aguardando": "Ivna, hoje (14/12, 10h50), perguntou ao Consultivo e à Dra. Luisa se a notificação às incorporadoras foi pedida e se concordam que qualquer ação depende da apuração exata dos valores.",
+   "situacao": "Em 13/12 o Eduardo concluiu que não cabe execução: os créditos dos termos 50255, 50560 e 50634 entraram na dação em pagamento de 15/05/2026, que a Firma vem cumprindo, e a jurisprudência extingue execuções nessa situação. A pergunta da Ivna é para o Consultivo, mas o estratégico deve se posicionar, porque a próxima medida judicial depende da apuração.",
+   "responder": [
+    "Concordar com a Ivna, aguardar a notificação do Consultivo e dizer que, com os valores, avaliamos a medida cabível."
+   ],
+   "verificar": "Esperar o Consultivo responder primeiro (ainda está dentro do SLA).",
+   "rotulo": "Sugestão de resposta à Ivna",
+   "sugestao": [
+    "@Ivna Gouveia, boa tarde! Tudo bem?",
+    "Do lado do estratégico, concordamos. Como os créditos estão abrangidos pela dação em pagamento, qualquer medida judicial depende da apuração exata dos valores da divergência com as incorporadoras. Assim que o Consultivo concluir a notificação e houver resposta, avaliaremos a medida cabível."
+   ],
+   "prazo": "Até 15/12, depois do retorno do Consultivo."
+  }
+ ],
+ "fora_do_painel": [
+  "Supera Plast – execução protocolada pela Amanda em 11/12 (nº 3131514-72.2026.8.06.0001).",
+  "Vetrus (parte da FM) – execução protocolada em 11/12 (nº 3131664-53.2026.8.06.0001); falta só a parte do FIDC, no painel.",
+  "Bon-Mart – o mecanismo de execução da garantia foi tratado na cadeia “NOVAS AÇÕES – BON MART” (09 e 10/11).",
+  "123 Milhas (5194147) – analisado em cadeia própria em 25/11 e 30/11.",
+  "RJ Ferreira Logística – a Ivna respondeu na cadeia do processo 0015308, que seguiu até 02/12.",
+  "Substabelecimento “Demanda Juan Griss” – absorvido pela cadeia do processo 3018120 (no painel).",
+  "M Siqueira (sala 206) – com o Consultivo (Dra. Amanda Leandro), que prometeu a notificação até 14/12.",
+  "S. M. Rodrigues (3001733) – mensagem informativa da Geysyane em 23/11; sem pedido pendente.",
+  "Outras 17 cadeias – só comprovantes, “ciente” ou “de acordo”."
+ ]
+}
